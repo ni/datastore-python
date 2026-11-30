@@ -49,6 +49,9 @@ class DataStoreContext:
             in the repository directory will be used.
             api_mode: The Data Store API mode to configure. If not provided, the
                 existing API mode environment setting is preserved.
+
+        An explicit NIDISCOVERY_CLUSTERID is preserved so this context can connect
+        to a manually started service. Otherwise, the directory selects the cluster.
         """
         self._api_mode = api_mode
         self._base_directory_path = base_directory_path
@@ -97,7 +100,7 @@ class DataStoreContext:
             self._original_environment[environment_variable] = os.environ.get(environment_variable)
 
     def _initialize_cluster_id(self) -> None:
-        cluster_id = self._get_cluster_id()
+        cluster_id = os.environ.get(DISCOVERY_SERVICE_CLUSTER_ID_ENV_VAR) or self._get_cluster_id()
         os.environ[DISCOVERY_SERVICE_CLUSTER_ID_ENV_VAR] = cluster_id
 
     def _initialize_data_store_paths(self) -> None:

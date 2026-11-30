@@ -7,6 +7,30 @@ import pytest
 from utilities import DataStoreContext
 
 
+def test___explicit_cluster___preserves_cluster_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("NIDISCOVERY_CLUSTERID", "datastore-python-v2-test")
+
+    with DataStoreContext(tmp_path, api_mode="v2"):
+        assert os.environ["NIDISCOVERY_CLUSTERID"] == "datastore-python-v2-test"
+
+    assert os.environ["NIDISCOVERY_CLUSTERID"] == "datastore-python-v2-test"
+
+
+def test___no_explicit_cluster___isolates_by_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("NIDISCOVERY_CLUSTERID", raising=False)
+
+    with DataStoreContext(tmp_path / "first", api_mode="v2"):
+        first_cluster = os.environ["NIDISCOVERY_CLUSTERID"]
+
+    assert "NIDISCOVERY_CLUSTERID" not in os.environ
+    with DataStoreContext(tmp_path / "second", api_mode="v2"):
+        assert os.environ["NIDISCOVERY_CLUSTERID"] != first_cluster
+
+
 def test___v2_mode___uses_v2_paths_and_restores_environment(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

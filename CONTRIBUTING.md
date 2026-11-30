@@ -112,9 +112,16 @@ If starting the service manually, configure these variables in the service proce
 using a scratch directory in place of `<scratch>`:
 ```powershell
 $env:NIDATASTORE_APIMODE = "v2"
+$env:NIDISCOVERY_CLUSTERID = "datastore-python-v2-test"
 $env:NIDATASTORE_V2DATASTORESETTINGS__SQLITEDATABASEPATH = "<scratch>\DataStore.db"
 $env:NIDATASTORE_V2DATASTORESETTINGS__DATAFILESDIRECTORY = "<scratch>\DataFiles"
 ```
+
+Set the same `NIDISCOVERY_CLUSTERID` in the pytest shell. An explicit cluster ID
+is preserved by the test context; otherwise it generates one from its temporary
+directory. A manually started service keeps its own storage paths, so the test
+fixture's temporary paths do not redirect that service's data. Use a disposable
+service database and payload directory for acceptance tests.
 
 The V2 API currently has no condition-batch publishing or standalone condition-query operations;
 the corresponding V1 acceptance cases are not included in the V2 suite.
