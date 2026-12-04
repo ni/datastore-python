@@ -9,10 +9,17 @@ NI Measurement Data Store.
 `system` requires Python 3.11 or greater and the
 [NI System Configuration API](https://www.ni.com/en/support/downloads/drivers/download.system-configuration.html).
 Alternatively, install at least one NI driver like NI-DAQmx or NI-SCOPE.
+It also requires Measurement Data Services running in V2 mode.
 
 ## Usage
 
 ```python
 poetry install
 poetry run system
+```
+
+By default, the clients use discovery. To connect to a specific service instance:
+
+```powershell
+poetry run system --grpc-target "[::1]:59606"
 ```
