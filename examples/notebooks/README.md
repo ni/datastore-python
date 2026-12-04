@@ -25,7 +25,7 @@ starting Jupyter.
 - `query/query_data.ipynb`: Query test results, steps, measurements, and conditions.
 - `query/query_metadata.ipynb`: Query metadata using OData.
 - `batch-create/batch_create.ipynb`: Create resources in atomic batches.
-- `measurement-values/measurement_values.ipynb`: Work with values and limits.
+- `measurement-values/measurement_values.ipynb`: Work with values, limits, and JSON conditions.
 - `update-delete/update_delete.ipynb`: Update and delete resources and links.
 - `structured-extensions/structured_extensions.ipynb`: Store structured extensions.
 - `alias/alias.ipynb`: Create and use metadata aliases.
