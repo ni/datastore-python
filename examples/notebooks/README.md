@@ -1,18 +1,33 @@
 # Example Notebooks
 
-The Jupyter Notebooks contained within the sub-directories of this directory demonstrate usage and functionality of the Measurement Data Store Python API.
+These notebooks demonstrate the V2 Measurement Data Store Python API
+(`ni.datastore.data.v2`) and the metadata API (`ni.datastore.metadata`).
+They require Python 3.11.5 or greater and Measurement Data Services running in
+V2 mode. The examples create data and metadata in the selected service; use a
+test service rather than a production data store.
 
-These notebooks use a dedicated Python environment. To create it, execute the following commands from the repository root:
+To create the notebook environment from the repository root:
 
 ```powershell
 cd examples\notebooks
 poetry install
 ```
 
-This creates one environment containing the dependencies used by all of the notebooks, including the local
-`ni.datastore` package and the notebook utilities. Select the environment that it creates as the kernel
-when executing any notebook in this directory.
+Select the environment Poetry creates as the notebook kernel. By default, the
+clients use discovery. To connect to a specific service, set the
+`MDS_V2_GRPC_TARGET` environment variable, for example to `[::1]:59606`, before
+starting Jupyter.
 
-## Required Software
+## Notebooks
 
-Example notebooks require Python 3.11.5 or greater
+- `overview/publish_measurement.ipynb`: Create, query, and read a waveform.
+- `query/publish_sample_data.ipynb`: Create data for the query examples; run it first.
+- `query/query_data.ipynb`: Query test results, steps, measurements, and conditions.
+- `query/query_metadata.ipynb`: Query metadata using OData.
+- `batch-create/batch_create.ipynb`: Create resources in atomic batches.
+- `measurement-values/measurement_values.ipynb`: Work with values, limits, and JSON conditions.
+- `update-delete/update_delete.ipynb`: Update and delete resources and links.
+- `structured-extensions/structured_extensions.ipynb`: Store structured extensions.
+- `alias/alias.ipynb`: Create and use metadata aliases.
+- `extension-attributes/extension_attributes.ipynb`: Register schemas and use extensions.
+- `voltage-regulator/publish_waveforms.ipynb`: Publish and read simulated waveforms.

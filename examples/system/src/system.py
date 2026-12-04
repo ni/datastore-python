@@ -1,13 +1,15 @@
 """How to detect, publish, and query system hardware and software resources."""
 
+import argparse
 import os
 import platform
 from dataclasses import dataclass
 
+import grpc
 import nisyscfg
 import nisyscfg.component_info
 import nisyscfg.hardware_resource
-from ni.datastore.data import (
+from ni.datastore.data.v2 import (
     DataStoreClient,
     TestResult,
 )
@@ -18,7 +20,6 @@ from ni.datastore.metadata import (
     SoftwareItem,
     TestStation,
 )
-from utilities import DataStoreContext
 
 
 @dataclass(frozen=True)
@@ -33,17 +34,23 @@ class SystemMetadata:
 
 def main() -> None:
     """Detect, publish, and query hardware and software resources from the local system."""
-    # The DataStoreContext sets up and tears down the example environment.
-    # It is not used in production code.
-    with DataStoreContext():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--grpc-target",
+        default="",
+        help="gRPC target of a V2 service, such as [::1]:59606. Uses discovery when omitted.",
+    )
+    args = parser.parse_args()
+    grpc_channel = grpc.insecure_channel(args.grpc_target) if args.grpc_target else None
+    try:
         print("Scanning system for metadata...")
         system_metadata = detect_system_resources()
 
         print("Publishing detected system metadata...")
-        test_result_id = publish_empty_test_result(system_metadata)
+        test_result_id = publish_empty_test_result(system_metadata, grpc_channel)
 
         print("Querying system metadata...")
-        test_result = query_test_result(test_result_id)
+        test_result = query_test_result(test_result_id, grpc_channel)
 
         print()
         print(f"TestResult ID: {test_result.id}")
@@ -51,6 +58,9 @@ def main() -> None:
         print(f"- Test Station: {test_result.test_station_id}")
         print(f"- Installed Software: {len(test_result.software_item_ids)} packages")
         print(f"- Available Hardware: {len(test_result.hardware_item_ids)} devices")
+    finally:
+        if grpc_channel is not None:
+            grpc_channel.close()
 
 
 def detect_system_resources(system_target: str = "localhost") -> SystemMetadata:
@@ -112,9 +122,11 @@ def create_operator(name: str = "") -> Operator:
     return new_instance
 
 
-def publish_empty_test_result(system_metadata: SystemMetadata) -> str:
+def publish_empty_test_result(
+    system_metadata: SystemMetadata, grpc_channel: grpc.Channel | None = None
+) -> str:
     """Publish a TestResult with the specified system_metadata and return its ID."""
-    with MetadataStoreClient() as metadata_store_client:
+    with MetadataStoreClient(grpc_channel=grpc_channel) as metadata_store_client:
         operator_id = metadata_store_client.create_operator(system_metadata.operator)
         test_station_id = metadata_store_client.create_test_station(system_metadata.test_station)
         hardware_item_ids = [
@@ -134,15 +146,15 @@ def publish_empty_test_result(system_metadata: SystemMetadata) -> str:
         hardware_item_ids=hardware_item_ids,
     )
 
-    with DataStoreClient() as datastore_client:
-        test_result_id = datastore_client.create_test_result(empty_result)
+    with DataStoreClient(grpc_channel=grpc_channel) as datastore_client:
+        created_test_result = datastore_client.create_test_result(empty_result)
 
-    return test_result_id
+    return created_test_result.id
 
 
-def query_test_result(test_result_id: str) -> TestResult:
+def query_test_result(test_result_id: str, grpc_channel: grpc.Channel | None = None) -> TestResult:
     """Query the NI DataStore Service for the specified TestResult and return it."""
-    with DataStoreClient() as datastore_client:
+    with DataStoreClient(grpc_channel=grpc_channel) as datastore_client:
         test_result = datastore_client.get_test_result(test_result_id)
     return test_result
 
