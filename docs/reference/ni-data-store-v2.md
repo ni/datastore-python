@@ -165,7 +165,8 @@ The client wraps every method of the V2 low-level client:
   and get/query/update methods return them instead of protobuf messages.
 - V2 create and update methods accept `hightime.datetime` timestamps and
   `hightime.timedelta` durations, converted with the NI precision converters.
-  Timestamps must use `datetime.timezone.utc`; other time zones are rejected.
+  Timestamps must be timezone-aware and are converted to UTC before
+  publishing. Timezone-naive timestamps raise `ValueError`.
   Round trips are exact to about 1 ns; finer precision is not preserved.
 - Test results and steps accept `keywords`, and test results accept `uut_id`
   updates. Those Stage 2 fields are stored once the service delivers the New

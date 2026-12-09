@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as std_datetime
 import uuid
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Literal
 from unittest.mock import Mock
 
 import numpy as np
@@ -81,6 +81,55 @@ def _read_response(service_client: Any, value: data_store_pb2.MeasurementValue) 
 
 
 # ---------------------------------------------------------------- create
+
+
+@pytest.mark.parametrize("field", ["start_date_time", "end_date_time"])
+@pytest.mark.parametrize(
+    "offset",
+    [
+        std_datetime.timedelta(),
+        std_datetime.timedelta(hours=5, minutes=30),
+        std_datetime.timedelta(hours=-7),
+    ],
+    ids=["utc", "positive_offset", "negative_offset"],
+)
+def test___aware_datetime___create_measurement___converts_to_utc(
+    client: DataStoreClient,
+    service_client: Any,
+    field: Literal["start_date_time", "end_date_time"],
+    offset: std_datetime.timedelta,
+) -> None:
+    expected_utc = datetime(2026, 1, 2, 0, 15, 30, 123456, tzinfo=UTC)
+    timestamp = expected_utc.astimezone(std_datetime.timezone(offset))
+
+    client.create_measurement(
+        "voltage",
+        1.0,
+        "step-id",
+        start_date_time=timestamp if field == "start_date_time" else None,
+        end_date_time=timestamp if field == "end_date_time" else None,
+    )
+
+    request = _sent(service_client.create_measurement)
+    assert getattr(request.measurement, field) == hightime_datetime_to_protobuf(expected_utc)
+
+
+@pytest.mark.parametrize("field", ["start_date_time", "end_date_time"])
+def test___naive_datetime___create_measurement___raises_value_error(
+    client: DataStoreClient, service_client: Any, field: Literal["start_date_time", "end_date_time"]
+) -> None:
+    timestamp = datetime(2026, 1, 2, 0, 15, 30)
+
+    with pytest.raises(ValueError, match="must be timezone-aware"):
+        client.create_measurement(
+            "voltage",
+            1.0,
+            "step-id",
+            start_date_time=timestamp if field == "start_date_time" else None,
+            end_date_time=timestamp if field == "end_date_time" else None,
+        )
+
+    service_client.create_measurement.assert_not_called()
 
 
 def test___create_test_result___sends_model_and_returns_created_test_result(

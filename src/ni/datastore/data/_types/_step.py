@@ -80,7 +80,11 @@ class Step:
             step_type (optional): Type or category of the step.
             notes (optional): Additional notes or comments about the step.
             start_date_time (optional): The start date and time of the step execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             end_date_time (optional): The end date and time of the step execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             link (optional): Optional link to external resources for this step.
             extension (optional): Additional extension attributes as key-value pairs.
             schema_id (optional): ID of the extension schema for validating extensions.

@@ -101,7 +101,11 @@ class TestResult:
             hardware_item_ids (optional): IDs of hardware items used in the test.
             test_adapter_ids (optional): IDs of test adapters used in the test.
             start_date_time (optional): The start date and time of the test execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             end_date_time (optional): The end date and time of the test execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             outcome (optional): The outcome of the test execution (PASSED, FAILED,
                 INDETERMINATE, or UNSPECIFIED).
             link (optional): Optional link to external resources for this test result.
