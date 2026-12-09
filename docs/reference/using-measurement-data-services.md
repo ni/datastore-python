@@ -362,7 +362,7 @@ Capture actual measurement data:
 published_measurement = data_store_client.publish_measurement(
     name="5V Output Voltage",
     value=5.023,  # Measured 5.023V
-    timestamp=datetime.now(tz=timezone.utc),
+    timestamp=datetime.now().astimezone(),
     outcome=Outcome.PASSED,
     step_id=voltage_step_id,
     hardware_item_ids=[dmm_id],
@@ -382,7 +382,7 @@ waveform_data = AnalogWaveform(
 data_store_client.publish_measurement(
     name="Output Ripple Waveform",
     value=waveform_data,
-    timestamp=datetime.now(tz=timezone.utc),
+    timestamp=datetime.now().astimezone()),
     outcome=Outcome.PASSED,
     step_id=voltage_step_id,
     hardware_item_ids=[scope_id],
@@ -399,7 +399,7 @@ output_voltages = [5.025, 5.023, 5.021, 5.019, 5.018]  # Corresponding voltages
 data_store_client.publish_measurement_batch(
     name="Load Regulation Sweep",
     values=output_voltages,
-    timestamps=[datetime.now(tz=timezone.utc)] * len(output_voltages),
+    timestamps=[datetime.now().astimezone()] * len(output_voltages),
     outcomes=[Outcome.PASSED] * len(output_voltages),
     step_id=load_step_id,
     hardware_item_ids=[dmm_id]
