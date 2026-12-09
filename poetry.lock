@@ -1536,14 +1536,14 @@ protobuf = ">=5.27.2"
 
 [[package]]
 name = "ni-protobuf-types"
-version = "1.4.0.dev0"
+version = "1.4.0.dev1"
 description = "Protobuf data types for NI gRPC APIs"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "ni_protobuf_types-1.4.0.dev0-py3-none-any.whl", hash = "sha256:688baacd75616269e93d8cb3793ae9c9f9fadd42bfb2ac2344880abde5ba8df9"},
-    {file = "ni_protobuf_types-1.4.0.dev0.tar.gz", hash = "sha256:fd15743e74ab206a494c45c98db7427e80cd2ea2e2edc6654a76e9beb574ca3c"},
+    {file = "ni_protobuf_types-1.4.0.dev1-py3-none-any.whl", hash = "sha256:89b97e8b26c9b96b36626ae62c557671cd3d1fba580adca83c2c2f75e3190f14"},
+    {file = "ni_protobuf_types-1.4.0.dev1.tar.gz", hash = "sha256:96fdc849b0826147523f4e2802f302b6c056e3bbefe4b96ce2508cce3c2307d5"},
 ]
 
 [package.dependencies]
@@ -2677,4 +2677,4 @@ zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "c8891d35b8883eb0567231babe75ef3d090afe28c4198d2990d9f9c7536dca2a"
+content-hash = "72a1596febf7315fc0d8bf4444ab7670d9bc3fa77803eb51fea41787ff11bf88"

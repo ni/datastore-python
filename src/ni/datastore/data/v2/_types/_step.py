@@ -145,7 +145,11 @@ class Step:
             step_type (optional): Free-form classification of the step.
             notes (optional): Additional notes about the step.
             start_date_time (optional): The start date and time of the step execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             end_date_time (optional): The end date and time of the step execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             duration (optional): The duration of the step execution.
             outcome (optional): The terminal outcome of the step.
             status (optional): The lifecycle status of the step.

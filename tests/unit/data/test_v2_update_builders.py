@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as std_datetime
+from typing import Literal
 
 import pytest
 from hightime import datetime, timedelta
@@ -24,6 +25,63 @@ from ni.datastore.data.v2 import (
 from ni.datastore.metadata import Operator, Test, Uut
 
 TIMESTAMP = datetime(2026, 5, 6, 7, 8, 9, tzinfo=std_datetime.timezone.utc)
+
+
+@pytest.mark.parametrize(
+    ("builder_type", "resource"),
+    [
+        (TestResultUpdateBuilder, "test_result"),
+        (StepUpdateBuilder, "step"),
+        (MeasurementUpdateBuilder, "measurement"),
+    ],
+)
+@pytest.mark.parametrize("field", ["start_date_time", "end_date_time"])
+@pytest.mark.parametrize(
+    "offset",
+    [
+        std_datetime.timedelta(),
+        std_datetime.timedelta(hours=5, minutes=30),
+        std_datetime.timedelta(hours=-7),
+    ],
+    ids=["utc", "positive_offset", "negative_offset"],
+)
+def test___aware_datetime___builder___converts_to_utc(
+    builder_type: type[TestResultUpdateBuilder | StepUpdateBuilder | MeasurementUpdateBuilder],
+    resource: str,
+    field: Literal["start_date_time", "end_date_time"],
+    offset: std_datetime.timedelta,
+) -> None:
+    expected_utc = datetime(2026, 1, 2, 0, 15, 30, 123456, tzinfo=std_datetime.timezone.utc)
+    timestamp = expected_utc.astimezone(std_datetime.timezone(offset))
+    builder = builder_type("resource-id")
+
+    if field == "start_date_time":
+        builder.with_start_date_time(timestamp)
+    else:
+        builder.with_end_date_time(timestamp)
+    request = builder.build_update()
+
+    assert getattr(getattr(request, resource), field) == hightime_datetime_to_protobuf(expected_utc)
+    assert list(request.update_mask.paths) == [field]
+
+
+@pytest.mark.parametrize(
+    "builder_type", [TestResultUpdateBuilder, StepUpdateBuilder, MeasurementUpdateBuilder]
+)
+@pytest.mark.parametrize("field", ["start_date_time", "end_date_time"])
+def test___naive_datetime___builder___raises_value_error(
+    builder_type: type[TestResultUpdateBuilder | StepUpdateBuilder | MeasurementUpdateBuilder],
+    field: Literal["start_date_time", "end_date_time"],
+) -> None:
+    timestamp = datetime(2026, 1, 2, 0, 15, 30)
+    builder = builder_type("resource-id")
+
+    with pytest.raises(ValueError, match="must be timezone-aware"):
+        if field == "start_date_time":
+            builder.with_start_date_time(timestamp)
+        else:
+            builder.with_end_date_time(timestamp)
+        builder.build_update()
 
 
 def test___step_builder___build_update___sets_values_and_selects_fields_in_call_order() -> None:

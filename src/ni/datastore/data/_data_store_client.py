@@ -243,6 +243,8 @@ class DataStoreClient:
 
             timestamp: The timestamp of the measurement. If None, no timestamp
                 will be specified.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
 
             outcome: The outcome of the measurement (PASSED, FAILED,
                 INDETERMINATE, or UNSPECIFIED).
@@ -315,6 +317,8 @@ class DataStoreClient:
                 batched measurement being published. Can be empty (no timestamp
                 info), single value (applied to all), or N values (one per
                 measurement).
+                Accepts any timezone-aware datetimes and converts them to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
 
             outcomes: The outcomes corresponding to the N iterations of batched
                 measurement being published. Can be empty (no outcome info),
