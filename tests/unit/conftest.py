@@ -9,22 +9,7 @@ from unittest.mock import NonCallableMock
 import pytest
 from pytest_mock import MockerFixture
 
-from ni.datastore.data import DataStoreClient
 from ni.datastore.metadata import MetadataStoreClient
-
-
-@pytest.fixture
-def data_store_client(
-    mocked_data_store_service_client: NonCallableMock,
-    mocker: MockerFixture,
-) -> DataStoreClient:
-    """Returns the pytest fixture for the data store client."""
-    mocker.patch.object(
-        DataStoreClient,
-        "_instantiate_data_store_client",
-        return_value=mocked_data_store_service_client,
-    )
-    return DataStoreClient()
 
 
 @pytest.fixture
@@ -39,16 +24,6 @@ def metadata_store_client(
         return_value=mocked_metadata_store_service_client,
     )
     return MetadataStoreClient()
-
-
-@pytest.fixture
-def mocked_data_store_service_client(mocker: MockerFixture) -> Any:
-    """Returns the pytest fixture for a mocked data store service client."""
-    mock_datastore_client = mocker.patch(
-        "ni.measurements.data.v1.client.DataStoreClient", autospec=True
-    )
-    mock_datastore_instance = mock_datastore_client.return_value
-    return mock_datastore_instance
 
 
 @pytest.fixture
