@@ -2,8 +2,8 @@
 
 These notebooks demonstrate the V2 Measurement Data Store Python API
 (`ni.datastore.data.v2`) and the metadata API (`ni.datastore.metadata`).
-They require Python 3.11.5 or greater and Measurement Data Services running in
-V2 mode. The examples create data and metadata in the selected service; use a
+They require Python 3.11.5 or greater and Measurement Data Services 2027 Q1
+or newer. The examples create data and metadata in the selected service; use a
 test service rather than a production data store.
 
 To create the notebook environment from the repository root:
@@ -15,7 +15,7 @@ poetry install
 
 Select the environment Poetry creates as the notebook kernel. By default, the
 clients use discovery. To connect to a specific service, set the
-`MDS_V2_GRPC_TARGET` environment variable, for example to `[::1]:59606`, before
+`MDS_GRPC_TARGET` environment variable, for example to `[::1]:59606`, before
 starting Jupyter.
 
 ## Notebooks

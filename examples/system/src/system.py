@@ -38,7 +38,7 @@ def main() -> None:
     parser.add_argument(
         "--grpc-target",
         default="",
-        help="gRPC target of a V2 service, such as [::1]:59606. Uses discovery when omitted.",
+        help="gRPC target of a data store service, such as [::1]:59606. Uses discovery when omitted.",
     )
     args = parser.parse_args()
     grpc_channel = grpc.insecure_channel(args.grpc_target) if args.grpc_target else None
