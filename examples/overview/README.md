@@ -1,15 +1,15 @@
 # Overview Example
 
 `overview` contains sample Python code for writing to and reading from
-the NI Measurement Data Store when the service runs in V2 mode.
+the NI Measurement Data Store.
 
 Data is published with `ni.datastore.data.v2`, and metadata is created with
 `ni.datastore.metadata`.
 
 ## Required Software
 
-`overview` requires Python 3.11 or greater, and a Measurement Data
-Services instance started in V2 mode.
+`overview` requires Python 3.11 or greater, and NI Measurement Data
+Services 2027 Q1 or newer.
 
 ## Usage
 

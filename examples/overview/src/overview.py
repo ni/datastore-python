@@ -1,4 +1,4 @@
-"""Overview example demonstrating V2 data publishing and querying."""
+"""Overview example demonstrating data publishing and querying."""
 
 import argparse
 from datetime import timezone
@@ -30,12 +30,12 @@ _GRPC_OPTIONS = [("grpc.max_receive_message_length", -1)]
 
 
 def main() -> None:
-    """Main function to demonstrate V2 data publishing and querying."""
+    """Main function to demonstrate data publishing and querying."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--grpc-target",
         default="",
-        help="gRPC target of a V2 service, such as [::1]:59606. Uses discovery when omitted.",
+        help="gRPC target of a data store service, such as [::1]:59606. Uses discovery when omitted.",
     )
     args = parser.parse_args()
 
@@ -52,7 +52,7 @@ def main() -> None:
 
 
 def publish_data(grpc_channel: grpc.Channel | None) -> str:
-    """Demonstrate V2 data publishing of an AnalogWaveform."""
+    """Demonstrate data publishing of an AnalogWaveform."""
     with (
         MetadataStoreClient(grpc_channel=grpc_channel) as metadata_store_client,
         DataStoreClient(grpc_channel=grpc_channel) as data_store_client,
@@ -63,7 +63,7 @@ def publish_data(grpc_channel: grpc.Channel | None) -> str:
 
         # Create the TestResult with its metadata inline. The service finds a matching
         # operator, test station, UUT instance, or software item, or creates a new one.
-        # In V2, status tracks progress separately from the outcome.
+        # Test result status tracks progress separately from the outcome.
         test_result = TestResult(
             name="sample test result",
             uut_instance=UutInstance(uut_id=uut_id, serial_number="A861-42367"),
@@ -79,7 +79,7 @@ def publish_data(grpc_channel: grpc.Channel | None) -> str:
         print(f"created test_result_id: {created_test_result.id}")
         print(f"linked operator_id: {created_test_result.operator_id}")
 
-        # Create the step. In V2, conditions belong to the step.
+        # Create the step. Conditions are owned by the step.
         step = Step(
             name="Initial step",
             test_result_id=created_test_result.id,
