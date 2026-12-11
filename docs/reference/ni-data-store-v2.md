@@ -1,7 +1,6 @@
 # NI Data Store V2 Python API
 
-Use the separate V2 client when you need the V2 service model. Like the V1
-client, it uses Python types (`TestResult`, `Step`, `Measurement`, `Condition`,
+The data client uses Python types (`TestResult`, `Step`, `Measurement`, `Condition`,
 `ErrorInformation`, `Outcome`, and `Status`) and constructs the gRPC request
 messages internally.
 
