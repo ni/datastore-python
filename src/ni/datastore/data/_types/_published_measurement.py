@@ -106,7 +106,11 @@ class PublishedMeasurement:
             notes: Additional notes or comments about the
                 measurement.
             start_date_time: The start timestamp of the measurement.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             end_date_time: The end timestamp of the measurement.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             outcome: The outcome of the measurement (PASSED, FAILED,
                 INDETERMINATE, or UNSPECIFIED).
             parametric_index: The index of this measurement in a parametric

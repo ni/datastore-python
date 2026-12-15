@@ -350,8 +350,12 @@ class DataStoreClient:
             notes: Any notes to associate with the measurement.
 
             start_date_time: The start time of the measurement.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
 
             end_date_time: The end time of the measurement.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
 
             duration: The duration of the measurement.
 

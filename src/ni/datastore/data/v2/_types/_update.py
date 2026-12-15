@@ -136,11 +136,19 @@ class TestResultUpdateBuilder:
         self._paths: dict[str, None] = {}
 
     def with_start_date_time(self, start_date_time: ht.datetime | None) -> TestResultUpdateBuilder:
-        """Set the start date and time, or clear it with None."""
+        """Set the start date and time, or clear it with None.
+
+        Accepts any timezone-aware datetime and converts it to UTC before
+        publishing. Timezone-naive datetimes raise ValueError.
+        """
         return self._select("start_date_time", start_date_time)
 
     def with_end_date_time(self, end_date_time: ht.datetime | None) -> TestResultUpdateBuilder:
-        """Set the end date and time, or clear it with None."""
+        """Set the end date and time, or clear it with None.
+
+        Accepts any timezone-aware datetime and converts it to UTC before
+        publishing. Timezone-naive datetimes raise ValueError.
+        """
         return self._select("end_date_time", end_date_time)
 
     def with_duration(self, duration: ht.timedelta | None) -> TestResultUpdateBuilder:
@@ -268,11 +276,19 @@ class StepUpdateBuilder:
         self._paths: dict[str, None] = {}
 
     def with_start_date_time(self, start_date_time: ht.datetime | None) -> StepUpdateBuilder:
-        """Set the start date and time, or clear it with None."""
+        """Set the start date and time, or clear it with None.
+
+        Accepts any timezone-aware datetime and converts it to UTC before
+        publishing. Timezone-naive datetimes raise ValueError.
+        """
         return self._select("start_date_time", start_date_time)
 
     def with_end_date_time(self, end_date_time: ht.datetime | None) -> StepUpdateBuilder:
-        """Set the end date and time, or clear it with None."""
+        """Set the end date and time, or clear it with None.
+
+        Accepts any timezone-aware datetime and converts it to UTC before
+        publishing. Timezone-naive datetimes raise ValueError.
+        """
         return self._select("end_date_time", end_date_time)
 
     def with_duration(self, duration: ht.timedelta | None) -> StepUpdateBuilder:
@@ -359,11 +375,19 @@ class MeasurementUpdateBuilder:
         self._paths: dict[str, None] = {}
 
     def with_start_date_time(self, start_date_time: ht.datetime | None) -> MeasurementUpdateBuilder:
-        """Set the start date and time, or clear it with None."""
+        """Set the start date and time, or clear it with None.
+
+        Accepts any timezone-aware datetime and converts it to UTC before
+        publishing. Timezone-naive datetimes raise ValueError.
+        """
         return self._select("start_date_time", start_date_time)
 
     def with_end_date_time(self, end_date_time: ht.datetime | None) -> MeasurementUpdateBuilder:
-        """Set the end date and time, or clear it with None."""
+        """Set the end date and time, or clear it with None.
+
+        Accepts any timezone-aware datetime and converts it to UTC before
+        publishing. Timezone-naive datetimes raise ValueError.
+        """
         return self._select("end_date_time", end_date_time)
 
     def with_duration(self, duration: ht.timedelta | None) -> MeasurementUpdateBuilder:
