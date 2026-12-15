@@ -18,6 +18,7 @@ def test___publish_and_read_measurement___returns_v2_fields_and_value(
     acceptance_test_context: DataStoreContext,
 ) -> None:
     description = append_hashed_time("v2 publish and read")
+    measurement_value = Scalar(5.2, "V")
 
     with DataStoreClient() as data_store_client:
         test_result = data_store_client.create_test_result(
@@ -37,7 +38,7 @@ def test___publish_and_read_measurement___returns_v2_fields_and_value(
         )
         measurement = data_store_client.create_measurement(
             f"{description} measurement",
-            Scalar(5.2, "V"),
+            measurement_value,
             step.id,
             outcome=Outcome.PASSED,
             keywords=["acceptance"],
@@ -50,7 +51,7 @@ def test___publish_and_read_measurement___returns_v2_fields_and_value(
         assert len(queried_measurements) == 1
         queried_measurement = queried_measurements[0]
         assert queried_measurement.keywords == ["acceptance"]
-        assert data_store_client.read_measurement_value(measurement.id, Scalar) == Scalar(5.2, "V")
+        assert data_store_client.read_measurement_value(measurement.id, Scalar) == measurement_value
 
         queried_step = data_store_client.get_step(
             step.id, read_fields=[StepField.CONDITIONS, StepField.HAS_CHILDREN]
