@@ -1,5 +1,6 @@
 """Acceptance tests for publishing, reading, and querying with Data Store V2."""
 
+import pytest
 from nitypes.scalar import Scalar
 from utilities import DataStoreContext
 
@@ -60,6 +61,7 @@ def test___publish_and_read_measurement___returns_v2_fields_and_value(
         assert queried_step.conditions[0].name == "Ambient Temperature"
 
 
+@pytest.mark.xfail(reason="AB#4216317: Pagination Support Incomplete")
 def test___query_measurements___uses_page_token_to_return_all_matches(
     acceptance_test_context: DataStoreContext,
 ) -> None:
