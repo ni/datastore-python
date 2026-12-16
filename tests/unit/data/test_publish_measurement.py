@@ -36,6 +36,68 @@ from nitypes.xy_data import XYData
 from ni.datastore.data import DataStoreClient, ErrorInformation, Outcome
 
 
+@pytest.mark.parametrize("batch", [False, True], ids=["single", "batch"])
+@pytest.mark.parametrize(
+    "offset",
+    [
+        std_datetime.timedelta(),
+        std_datetime.timedelta(hours=5, minutes=30),
+        std_datetime.timedelta(hours=-7),
+    ],
+    ids=["utc", "positive_offset", "negative_offset"],
+)
+def test___aware_timestamp___publish_measurement___converts_to_utc(
+    data_store_client: DataStoreClient,
+    mocked_data_store_service_client: NonCallableMock,
+    batch: bool,
+    offset: std_datetime.timedelta,
+) -> None:
+    expected_utc = datetime(2026, 1, 2, 0, 15, 30, 123456, tzinfo=std_datetime.timezone.utc)
+    timestamp = expected_utc.astimezone(std_datetime.timezone(offset))
+    if batch:
+        mocked_data_store_service_client.publish_measurement_batch.return_value = (
+            PublishMeasurementBatchResponse(measurement_ids=["measurement-id"])
+        )
+
+        data_store_client.publish_measurement_batch("name", [1.0], "step-id", [timestamp])
+
+        request = cast(
+            PublishMeasurementBatchRequest,
+            mocked_data_store_service_client.publish_measurement_batch.call_args.args[0],
+        )
+        assert list(request.timestamps) == [hightime_datetime_to_protobuf(expected_utc)]
+    else:
+        mocked_data_store_service_client.publish_measurement.return_value = (
+            PublishMeasurementResponse(measurement_id="measurement-id")
+        )
+
+        data_store_client.publish_measurement("name", 1.0, "step-id", timestamp)
+
+        single_request = cast(
+            PublishMeasurementRequest,
+            mocked_data_store_service_client.publish_measurement.call_args.args[0],
+        )
+        assert single_request.timestamp == hightime_datetime_to_protobuf(expected_utc)
+
+
+@pytest.mark.parametrize("batch", [False, True], ids=["single", "batch"])
+def test___naive_timestamp___publish_measurement___raises_value_error(
+    data_store_client: DataStoreClient,
+    mocked_data_store_service_client: NonCallableMock,
+    batch: bool,
+) -> None:
+    timestamp = datetime(2026, 1, 2, 0, 15, 30)
+
+    with pytest.raises(ValueError, match="must be timezone-aware"):
+        if batch:
+            data_store_client.publish_measurement_batch("name", [1.0], "step-id", [timestamp])
+        else:
+            data_store_client.publish_measurement("name", 1.0, "step-id", timestamp)
+
+    mocked_data_store_service_client.publish_measurement.assert_not_called()
+    mocked_data_store_service_client.publish_measurement_batch.assert_not_called()
+
+
 @pytest.mark.parametrize("value", [True, False])
 def test___publish_boolean_data___calls_data_store_service_client(
     data_store_client: DataStoreClient,
