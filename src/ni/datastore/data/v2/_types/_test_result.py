@@ -190,7 +190,11 @@ class TestResult:
             hardware_items (optional): Hardware items to find or create on create.
             test_adapters (optional): Test adapters to find or create on create.
             start_date_time (optional): The start date and time of the test execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             end_date_time (optional): The end date and time of the test execution.
+                Accepts any timezone-aware datetime and converts it to UTC before
+                publishing. Timezone-naive datetimes raise ValueError.
             duration (optional): The duration of the test execution.
             outcome (optional): The terminal outcome of the test execution.
             status (optional): The lifecycle status of the test execution.

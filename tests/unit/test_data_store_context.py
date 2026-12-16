@@ -18,6 +18,7 @@ def test_context_configures_v2_and_restores_environment(
         assert os.environ["NIDATASTORE_V2DATASTORESETTINGS__SQLITEDATABASEPATH"] == str(
             tmp_path / "MetadataStore.db"
         )
+        assert os.environ["NIDATASTORE_DATASTORESETTINGS__SQLITEDATABASEPATH"] == "legacy-db"
 
     assert os.environ["NIDATASTORE_APIMODE"] == "previous"
     assert "NIDATASTORE_V2DATASTORESETTINGS__SQLITEDATABASEPATH" not in os.environ
