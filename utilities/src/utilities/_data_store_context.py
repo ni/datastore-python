@@ -21,11 +21,6 @@ DATA_STORE_INGEST_DIRECTORY_PATH_ENV_VAR = "NIDATASTORE_V2DATASTORESETTINGS__ING
 DATA_STORE_FAILED_INGEST_DIRECTORY_PATH_ENV_VAR = (
     "NIDATASTORE_V2DATASTORESETTINGS__FAILEDINGESTDIRECTORY"
 )
-V2_DATA_STORE_DATABASE_PATH_ENV_VAR = "NIDATASTORE_V2DATASTORESETTINGS__SQLITEDATABASEPATH"
-V2_DATA_STORE_DATA_FILES_DIRECTORY_PATH_ENV_VAR = (
-    "NIDATASTORE_V2DATASTORESETTINGS__DATAFILESDIRECTORY"
-)
-
 DEFAULT_FOLDER_NAME = "temp_data"
 
 
@@ -103,15 +98,6 @@ class DataStoreContext:
 
         if self._api_mode is not None:
             os.environ[DATA_STORE_API_MODE_ENV_VAR] = self._api_mode
-
-        if self._api_mode == "v2":
-            os.environ[V2_DATA_STORE_DATABASE_PATH_ENV_VAR] = str(
-                base_directory_path / "DataStore.db"
-            )
-            os.environ[V2_DATA_STORE_DATA_FILES_DIRECTORY_PATH_ENV_VAR] = str(
-                base_directory_path / "DataFiles"
-            )
-            return
 
         metadata_db_path = base_directory_path / "MetadataStore.db"
         data_files_dir = base_directory_path / "DataFiles"
