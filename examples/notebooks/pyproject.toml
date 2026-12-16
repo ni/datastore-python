@@ -14,7 +14,7 @@ package-mode = false
 [tool.poetry.dependencies]
 # Requiring 3.11.5 to address a CVE with soupsieve <= 2.10.
 python = "^3.11.5"
-ni-datastore = { path = "../..", develop = true }
+ni-datastore = { version=">=3.0.0.dev2", allow-prereleases = true }
 datastore-utilities = { path = "../../utilities", develop = true }
 plotly = ">=5.0"
 jupyter = ">=1.1.1"
