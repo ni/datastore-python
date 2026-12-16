@@ -85,7 +85,7 @@ start docs/_build/index.html
 # Testing
 
 There are pytests in `ni.datastore` that you can run with poetry. There are two directories of tests:
-`acceptance` and `unit`.
+`acceptance_v2` and `unit`.
 
 ## Unit Tests
 
@@ -95,18 +95,14 @@ will run on any PR that is submitted for `ni.datastore`. You can run these tests
 
 ## Acceptance Tests
 
-Acceptance tests are system level tests that are meant to run against an actual DataStore service.
-You can start the DataStore service by building the service from its repo and running it. You
-can also install the Measurement Data Services installer on a test machine. If the DataStore service
-is not running, these tests will fail. To run the acceptance tests, run this command:
-`poetry run pytest tests\acceptance`
-
-The V2 acceptance tests require a DataStore service running in V2 mode. By default, pytest
-excludes this suite so it does not run against a V1 service. The V2 fixture sets
+The V2 acceptance tests are system-level tests that require a DataStore service running in V2 mode.
+You can start the DataStore service by building the service from its repo and running it. You can
+also install the Measurement Data Services installer on a test machine. If the DataStore service
+is not running, these tests will fail. The V2 fixture sets
 `NIDATASTORE_APIMODE=v2` and uses a unique temporary database and data-files directory before
 resolving the service through Discovery. It does not install or start the service; a V2 service
 must be available in the test cluster. Run the V2 suite explicitly with:
-`poetry run pytest tests\acceptance_v2 -m acceptance_v2`
+`poetry run pytest tests\acceptance_v2`
 
 If starting the service manually, configure these variables in the service process before launch,
 using a scratch directory in place of `<scratch>`:
@@ -123,11 +119,7 @@ directory. A manually started service keeps its own storage paths, so the test
 fixture's temporary paths do not redirect that service's data. Use a disposable
 service database and payload directory for acceptance tests.
 
-The V2 API currently has no condition-batch publishing or standalone condition-query operations;
-the corresponding V1 acceptance cases are not included in the V2 suite.
-
-> Warning! The V1 acceptance tests publish data and metadata to the default global MDS data store
-> location in the Documents folder. The V2 acceptance fixture uses a temporary isolated location.
+The V2 API currently has no condition-batch publishing or standalone condition-query operations.
 
 # Publishing on PyPI
 

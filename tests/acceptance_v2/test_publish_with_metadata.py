@@ -93,7 +93,7 @@ def test___waveform_with_all_metadata___publish___query_read_returns_correct_dat
         current_directory = os.path.dirname(os.path.abspath(__file__))
         schema_id = metadata_store_client.register_schema_from_file(
             os.path.join(
-                os.path.dirname(current_directory), "acceptance", "schemas", "extensions.toml"
+                os.path.dirname(current_directory), "acceptance_v2", "schemas", "extensions.toml"
             )
         )
 
