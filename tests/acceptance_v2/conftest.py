@@ -20,13 +20,6 @@ def acceptance_test_context(
         yield data_store_context
 
 
-def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """Mark V2 tests so default pytest runs can exclude this suite."""
-    for item in items:
-        if "tests/acceptance_v2/" in item.nodeid.replace("\\", "/"):
-            item.add_marker(pytest.mark.acceptance_v2)
-
-
 @pytest.fixture
 def metadata_store_client(
     acceptance_test_context: DataStoreContext,

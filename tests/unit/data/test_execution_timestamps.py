@@ -9,23 +9,13 @@ import pytest
 from hightime import datetime
 from ni.protobuf.types.precision_timestamp_conversion import hightime_datetime_to_protobuf
 
-from ni.datastore.data import PublishedMeasurement, Step, TestResult
-from ni.datastore.data.v2 import Measurement
-from ni.datastore.data.v2 import Step as V2Step
-from ni.datastore.data.v2 import TestResult as V2TestResult
+from ni.datastore.data.v2 import Measurement, Step, TestResult
 
 
 @pytest.mark.parametrize(
     "model_type",
-    [Step, TestResult, PublishedMeasurement, V2Step, V2TestResult, Measurement],
-    ids=[
-        "step",
-        "test_result",
-        "published_measurement",
-        "v2_step",
-        "v2_test_result",
-        "measurement",
-    ],
+    [Step, TestResult, Measurement],
+    ids=["step", "test_result", "measurement"],
 )
 @pytest.mark.parametrize("field", ["start_date_time", "end_date_time"])
 @pytest.mark.parametrize(
@@ -38,9 +28,7 @@ from ni.datastore.data.v2 import TestResult as V2TestResult
     ids=["utc", "positive_offset", "negative_offset"],
 )
 def test___aware_execution_datetime___to_protobuf___converts_to_utc(
-    model_type: type[
-        Step | TestResult | PublishedMeasurement | V2Step | V2TestResult | Measurement
-    ],
+    model_type: type[Step | TestResult | Measurement],
     field: Literal["start_date_time", "end_date_time"],
     offset: std_datetime.timedelta,
 ) -> None:
@@ -65,21 +53,12 @@ def test___aware_execution_datetime___to_protobuf___converts_to_utc(
 
 @pytest.mark.parametrize(
     "model_type",
-    [Step, TestResult, PublishedMeasurement, V2Step, V2TestResult, Measurement],
-    ids=[
-        "step",
-        "test_result",
-        "published_measurement",
-        "v2_step",
-        "v2_test_result",
-        "measurement",
-    ],
+    [Step, TestResult, Measurement],
+    ids=["step", "test_result", "measurement"],
 )
 @pytest.mark.parametrize("field", ["start_date_time", "end_date_time"])
 def test___naive_execution_datetime___to_protobuf___raises_value_error(
-    model_type: type[
-        Step | TestResult | PublishedMeasurement | V2Step | V2TestResult | Measurement
-    ],
+    model_type: type[Step | TestResult | Measurement],
     field: Literal["start_date_time", "end_date_time"],
 ) -> None:
     naive_datetime = datetime(2026, 1, 2, 0, 15, 30, 123456)

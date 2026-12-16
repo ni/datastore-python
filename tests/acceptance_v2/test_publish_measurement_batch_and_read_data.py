@@ -12,8 +12,7 @@ from nitypes.waveform import (
 from utilities import DataStoreContext
 
 from ni.datastore.data.v2 import DataStoreClient, Measurement
-from tests.acceptance._utils import append_hashed_time
-from tests.acceptance_v2._utils import create_test_result_and_step
+from tests.acceptance_v2._utils import append_hashed_time, create_test_result_and_step
 
 
 def test___publish_batch_floats___read_measurement_value_returns_vector(

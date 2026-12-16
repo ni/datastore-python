@@ -3,7 +3,7 @@
 from utilities import DataStoreContext
 
 from ni.datastore.data.v2 import DataStoreClient, Step, TestResult
-from tests.acceptance._utils import append_hashed_time
+from tests.acceptance_v2._utils import append_hashed_time
 
 
 def test___batch_create_test_results___returns_created_resources(

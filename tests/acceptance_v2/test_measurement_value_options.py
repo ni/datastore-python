@@ -4,8 +4,7 @@ from nitypes.scalar import Scalar
 from utilities import DataStoreContext
 
 from ni.datastore.data.v2 import DataStoreClient, MeasurementValueField
-from tests.acceptance._utils import append_hashed_time
-from tests.acceptance_v2._utils import create_test_result_and_step
+from tests.acceptance_v2._utils import append_hashed_time, create_test_result_and_step
 
 
 def test___read_measurement_values___returns_value_and_limits(

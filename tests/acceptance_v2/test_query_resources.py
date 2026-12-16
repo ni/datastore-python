@@ -9,8 +9,7 @@ from ni.datastore.data.v2 import (
     StepField,
     TestResultField,
 )
-from tests.acceptance._utils import append_hashed_time
-from tests.acceptance_v2._utils import create_test_result_and_step
+from tests.acceptance_v2._utils import append_hashed_time, create_test_result_and_step
 
 
 def test___query_measurements___filter_by_id___single_measurement_returned(
