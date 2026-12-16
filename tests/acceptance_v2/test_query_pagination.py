@@ -3,7 +3,7 @@
 from utilities import DataStoreContext
 
 from ni.datastore.data.v2 import DataStoreClient
-from tests.acceptance._utils import append_hashed_time
+from tests.acceptance_v2._utils import append_hashed_time
 
 
 def test___query_steps___follows_page_tokens_until_all_matches_are_returned(

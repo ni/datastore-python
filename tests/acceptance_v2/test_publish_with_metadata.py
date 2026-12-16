@@ -28,7 +28,7 @@ from ni.datastore.metadata import (
     Uut,
     UutInstance,
 )
-from tests.acceptance._utils import append_hashed_time
+from tests.acceptance_v2._utils import append_hashed_time
 
 
 def test___metadata_mutations___link_read_and_unlink_metadata(

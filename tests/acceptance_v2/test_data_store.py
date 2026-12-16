@@ -11,7 +11,7 @@ from ni.datastore.data.v2 import (
     StepField,
     Status,
 )
-from tests.acceptance._utils import append_hashed_time
+from tests.acceptance_v2._utils import append_hashed_time
 
 
 def test___publish_and_read_measurement___returns_v2_fields_and_value(
