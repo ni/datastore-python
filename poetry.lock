@@ -1483,14 +1483,14 @@ ni-measurements-data-v2-proto = {version = ">=1.0.0.dev1", extras = ["grpc"]}
 
 [[package]]
 name = "ni-measurements-data-v2-proto"
-version = "1.0.0.dev1"
+version = "1.0.0.dev2"
 description = "Protobuf data types and service stubs for NI data store gRPC APIs"
 optional = false
 python-versions = "<4.0,>=3.11"
 groups = ["main"]
 files = [
-    {file = "ni_measurements_data_v2_proto-1.0.0.dev1-py3-none-any.whl", hash = "sha256:55d9eeb73094bca78359f6781c5c4b0c12697e2dd03796b917ed2a0babebb227"},
-    {file = "ni_measurements_data_v2_proto-1.0.0.dev1.tar.gz", hash = "sha256:b12ef36683bcf119fb91a478eb0e3d34f4eb0d70b840bdc60e6ceb74a9788221"},
+    {file = "ni_measurements_data_v2_proto-1.0.0.dev2-py3-none-any.whl", hash = "sha256:e4ccee2f8d89c0f3c4283b20ba3ab15febe59072ba95f815799a3aa02d76a458"},
+    {file = "ni_measurements_data_v2_proto-1.0.0.dev2.tar.gz", hash = "sha256:bf211027be0d15b4ee612f31f96be682d79ca852a225fbccc3477033607db201"},
 ]
 
 [package.dependencies]
@@ -2677,4 +2677,4 @@ zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "72a1596febf7315fc0d8bf4444ab7670d9bc3fa77803eb51fea41787ff11bf88"
+content-hash = "81a7c737bfff7743ef88aa80da2e7e85562e441501826c26e98ff2341758bb2a"
