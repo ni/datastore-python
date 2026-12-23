@@ -16,7 +16,7 @@ def acceptance_test_context(
 ) -> Generator[DataStoreContext, None, None]:
     """Set up isolated discovery and storage settings for the V2 service tests."""
     base_directory = tmp_path_factory.mktemp("v2-data-store")
-    with DataStoreContext(base_directory, api_mode="v2") as data_store_context:
+    with DataStoreContext(base_directory) as data_store_context:
         yield data_store_context
 
 

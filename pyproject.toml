@@ -102,11 +102,11 @@ exclude = ["docs", "examples", "utilities"]
 
 [tool.pyright]
 include = ["src/", "tests/"]
-exclude = ["**/*_pb2_grpc.py", "**/*_pb2_grpc.pyi", "**/*_pb2.py", "**/*_pb2.pyi", "src/ni/measurements/data/v1/**/__init__.py*"]
+exclude = ["**/*_pb2_grpc.py", "**/*_pb2_grpc.pyi", "**/*_pb2.py", "**/*_pb2.pyi"]
 
 [tool.pytest.ini_options]
 addopts = "--doctest-modules --doctest-plus --strict-markers"
-testpaths = ["tests"]
+testpaths = ["tests/unit"]
 norecursedirs = [".venv"]
 filterwarnings = [
   "ignore:cannot collect test class.*because it has a __init__ constructor:pytest.PytestCollectionWarning",

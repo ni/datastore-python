@@ -59,9 +59,12 @@ as strings are also accepted.
 Measurements also accept optional classification labels through `keywords`; use
 `read_fields=[MeasurementField.KEYWORDS]` to request them from a query or get.
 
-Queries support pagination with `page_size` and `page_token`. A zero `page_size`
-uses the service default. Pass the previous result's `next_page_token` to fetch
-the following page:
+The client forwards `page_size` and `page_token` and exposes the response's
+`next_page_token`. Pagination is incomplete in some V2 service builds
+(AB#4216317): they can ignore the requested page size and return no token.
+Do not rely on these fields until the service supports pagination. When
+supported, a zero `page_size` uses the service default, and the previous
+result's token can be passed to fetch the next page:
 
 ```python
 page = client.query_steps(page_size=100)
@@ -148,20 +151,29 @@ The client wraps every method of the V2 low-level client:
   value needs attributes. Reads return a `JsonValue` only when attributes are
   present.
 
-## V1 Convenience Differences
+## Migrating from 2.x
 
-- V1 `publish_condition` and `publish_condition_batch` do not have direct V2
-  equivalents. V2 conditions belong to a step; use `add_condition(step_id, ...)`
+The V1 data API was removed. Use `ni.datastore.data.v2` and update calls as follows:
+
+| 2.x | V2 |
+| --- | --- |
+| `publish_condition` | `add_condition` |
+| `publish_measurement_batch` | `batch_create_measurements` |
+| `PublishedMeasurement` | `Measurement` |
+
+These are not drop-in replacements: V2 create methods return resources, and
+batch creation accepts a sequence of measurement objects.
+
+## Behavior notes
+
+- Conditions belong to a step; use `add_condition(step_id, ...)`
   to add or replace one. Read conditions through the containing step returned
   by `get_step` or `query_steps`; there are no standalone V2 condition get/query
   methods in this high-level API.
-- V1 `publish_measurement_batch` is shaped for parametric sweeps. In V2, use
-  `batch_create_measurements` with `Measurement` objects; each item can target a
+- Use `batch_create_measurements` with `Measurement` objects; each item can target a
   different step, and the whole batch is atomic.
-- V2 has its own `TestResult`, `Step`, `Measurement`, `Condition`, and
-  `ErrorInformation` types in `ni.datastore.data.v2`, because the V2 resource
-  fields differ from V1. They follow the V1 style: create methods take them,
-  and get/query/update methods return them instead of protobuf messages.
+- The `TestResult`, `Step`, `Measurement`, `Condition`, and `ErrorInformation`
+  types in `ni.datastore.data.v2` are Python objects rather than protobuf messages.
 - V2 create and update methods accept `hightime.datetime` timestamps and
   `hightime.timedelta` durations, converted with the NI precision converters.
   Timestamps must be timezone-aware and are converted to UTC before
@@ -191,9 +203,10 @@ The client wraps every method of the V2 low-level client:
 - Discovery, channel configuration, and cleanup are delegated to the low-level
   V2 client. Its gRPC transport exceptions pass through unchanged; invalid
   wrapper values and update fields fail locally with `TypeError` or
-  `ValueError`. As in V1, calling a method after `close()` raises
+  `ValueError`. Calling a method after `close()` raises
   `RuntimeError`.
-- V1 and V2 hosts both register the metadata store interface. When both run in
+- If a V1-mode and a V2-mode host both register the metadata store interface
+  and run in
   the same discovery cluster, `MetadataStoreClient()` cannot choose between
   them; pass a `grpc_channel` for the intended host.
 - `status` and `outcome` are separate, but the service requires status `DONE`

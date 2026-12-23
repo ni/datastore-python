@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 
-def test_v2_import_does_not_require_v1_data_client() -> None:
+def test___v2_import___does_not_require_v1_data_client() -> None:
     script = """
 import importlib.abc
 import sys
@@ -23,6 +23,6 @@ assert DataStoreClient
 assert TestResult("test", operator=Operator(name="operator"))
 """
     result = subprocess.run(
-        [sys.executable, "-c", script], capture_output=True, text=True, check=False
+        [sys.executable, "-c", script], capture_output=True, text=True, check=False, timeout=60
     )
     assert result.returncode == 0, result.stderr
