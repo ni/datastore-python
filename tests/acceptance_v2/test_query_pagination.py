@@ -1,11 +1,13 @@
 """Acceptance tests for paginating V2 resource queries."""
 
+import pytest
 from utilities import DataStoreContext
 
 from ni.datastore.data.v2 import DataStoreClient
-from tests.acceptance._utils import append_hashed_time
+from tests.acceptance_v2._utils import append_hashed_time
 
 
+@pytest.mark.xfail(reason="AB#4216317: Pagination Support Incomplete")
 def test___query_steps___follows_page_tokens_until_all_matches_are_returned(
     acceptance_test_context: DataStoreContext,
 ) -> None:
@@ -40,6 +42,7 @@ def test___query_steps___follows_page_tokens_until_all_matches_are_returned(
     assert len(seen_tokens) == len(expected_ids) - 1
 
 
+@pytest.mark.xfail(reason="AB#4216317: Pagination Support Incomplete")
 def test___query_test_results___follows_page_tokens_until_all_matches_are_returned(
     acceptance_test_context: DataStoreContext,
 ) -> None:

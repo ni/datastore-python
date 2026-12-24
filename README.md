@@ -36,3 +36,8 @@ Software 2026 Q4 or later on your system. You can download and install this soft
 
 You can directly install the `ni.datastore` package using `pip` or by listing it as a
 dependency in your project's `pyproject.toml` file.
+
+The data API is available from `ni.datastore.data.v2`; metadata remains available
+from `ni.datastore.metadata`. The former V1 data API has been removed.
+Measurement Data Services 2026 Q4 uses the V2 API. Data stored through the V1
+API is not automatically migrated to the V2 data store.
