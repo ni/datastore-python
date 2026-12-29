@@ -12,8 +12,9 @@ Before saving the draft:
   changes". If the module is renamed, add the rename PR to "What's Changed".
 - Replace #NNN with the dependency/version PR, and 9.23.N with the released
   service version.
-- Same format as 2.0.0: "What's Changed" lists PR titles; the Full Changelog
-  compares with the previous final release (2.1.0).
+- Same format as 2.0.0: "What's Changed" lists PR titles.
+- In the release form, click "Generate release notes" with previous tag
+  2.1.0, keep only its "Full Changelog" line, and paste it at the end.
 Reviewer: Priya. Remove this comment before saving the draft.
 -->
 
@@ -38,6 +39,3 @@ Reviewer: Priya. Remove this comment before saving the draft.
 * Remove the V1 Data Store client (#220)
 * Update examples to use ni.datastore 3.0.0.dev4 (#231)
 * Update package version and dependencies for release (#NNN)
-
-
-**Full Changelog**: https://github.com/ni/datastore-python/compare/2.1.0...3.0.0
