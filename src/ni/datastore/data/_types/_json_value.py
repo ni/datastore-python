@@ -1,4 +1,4 @@
-"""JSON value data type for the V2 Data Store Client."""
+"""JSON value data type for the Data Store Client."""
 
 from __future__ import annotations
 

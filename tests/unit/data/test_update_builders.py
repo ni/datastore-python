@@ -1,4 +1,4 @@
-"""Tests for the V2 update builders."""
+"""Tests for the data store update builders."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from ni.measurements.data.v2 import data_store_pb2
 from ni.protobuf.types.precision_duration_conversion import hightime_timedelta_to_protobuf
 from ni.protobuf.types.precision_timestamp_conversion import hightime_datetime_to_protobuf
 
-from ni.datastore.data.v2 import (
+from ni.datastore.data import (
     ErrorInformation,
     Measurement,
     MeasurementUpdateBuilder,

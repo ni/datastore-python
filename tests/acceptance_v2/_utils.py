@@ -2,7 +2,7 @@
 
 import datetime as dt
 
-from ni.datastore.data.v2 import DataStoreClient, Step
+from ni.datastore.data import DataStoreClient, Step
 
 
 def create_test_result_and_step(data_store_client: DataStoreClient, description: str) -> Step:

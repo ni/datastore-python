@@ -7,7 +7,7 @@ import hightime as ht
 import numpy as np
 from nitypes.waveform import AnalogWaveform, NoneScaleMode, SampleIntervalMode, Timing
 
-from ni.datastore.data.v2 import (
+from ni.datastore.data import (
     DataStoreClient,
     ErrorInformation,
     MeasurementField,

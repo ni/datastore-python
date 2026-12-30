@@ -1,4 +1,4 @@
-"""Condition data type for the V2 Data Store Client."""
+"""Condition data type for the Data Store Client."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from ni.measurements.data.v2.data_store_pb2 import Condition as ConditionProto
 from ni.protobuf.types.scalar_conversion import scalar_from_protobuf, scalar_to_protobuf
 from nitypes.scalar import Scalar
 
-from ni.datastore.data.v2._types._json_value import JsonValue, json_value_from_protobuf
+from ni.datastore.data._types._json_value import JsonValue, json_value_from_protobuf
 
 _UNIT_DESCRIPTION = "NI_UnitDescription"
 

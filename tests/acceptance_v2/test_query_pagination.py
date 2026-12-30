@@ -3,7 +3,7 @@
 import pytest
 from utilities import DataStoreContext
 
-from ni.datastore.data.v2 import DataStoreClient
+from ni.datastore.data import DataStoreClient
 from tests.acceptance_v2._utils import append_hashed_time
 
 

@@ -4,7 +4,7 @@ import pytest
 from nitypes.scalar import Scalar
 from utilities import DataStoreContext
 
-from ni.datastore.data.v2 import Condition, DataStoreClient, StepField
+from ni.datastore.data import Condition, DataStoreClient, StepField
 from tests.acceptance_v2._utils import append_hashed_time, create_test_result_and_step
 
 
