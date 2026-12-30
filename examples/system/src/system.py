@@ -9,7 +9,7 @@ import grpc
 import nisyscfg
 import nisyscfg.component_info
 import nisyscfg.hardware_resource
-from ni.datastore.data.v2 import (
+from ni.datastore.data import (
     DataStoreClient,
     TestResult,
 )
