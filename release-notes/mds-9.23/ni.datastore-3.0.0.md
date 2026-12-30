@@ -24,7 +24,7 @@ Reviewer: Priya. Remove this comment before saving the draft.
 ## What's Changed
 ### Breaking Changes
 * Requires Measurement Data Services (MDS) 2027 Q1 or later. MDS 2027 Q1 runs in V2 mode by default (`"ApiMode": "v2"`); `ni.datastore` 2.x uses the MDS V1 API and works only with MDS 2026 Q4 or earlier.
-* The V1 data client was removed. Data published through the V1 API isn't accessible using `ni.datastore` 3.0.0.
+* The V1 data client was removed (#220). Data published through the V1 API isn't accessible using `ni.datastore` 3.0.0.
 * <!-- E2 option A --> The data API is now `ni.datastore.data.v2`. Update imports to `from ni.datastore.data.v2 import DataStoreClient, ...`.
 * <!-- E2 option B --> `ni.datastore.data` now contains the V2 API. 2.x imports still resolve but use the V2 API, so review every call site.
 * Python 3.10 is no longer supported.
@@ -33,7 +33,6 @@ Reviewer: Priya. Remove this comment before saving the draft.
 * Update Python support to drop 3.10 and add 3.15 (#201)
 * Add high-level Python wrapper for the MDS V2 Data Store API (#196)
 * Add Metadata V1 deletion APIs and Data V2 pagination (#204)
-* Remove the V1 Data Store client (#220)
 
 ### Documentation and Examples
 * Create a separate pyproject.toml for the jupyter notebooks (#191)
