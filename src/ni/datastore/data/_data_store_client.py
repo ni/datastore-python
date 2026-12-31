@@ -53,32 +53,32 @@ from ni.measurements.data.v2.data_store_service_pb2 import (
 )
 from ni_grpc_extensions.channelpool import GrpcChannelPool
 
-from ni.datastore.data.v2._grpc_conversion import (
+from ni.datastore.data._grpc_conversion import (
     convert_measurement_value_from_protobuf,
     id_list,
     id_string,
     measurement_value_from_protobuf,
     string_list,
 )
-from ni.datastore.data.v2._types._condition import Condition
-from ni.datastore.data.v2._types._create import (
+from ni.datastore.data._types._condition import Condition
+from ni.datastore.data._types._create import (
     ConditionCreateFields,
     MeasurementCreateFields,
     StepCreateFields,
     TestResultCreateFields,
 )
-from ni.datastore.data.v2._types._measurement import Measurement
-from ni.datastore.data.v2._types._measurement_value import MeasurementReadValue, MeasurementValue
-from ni.datastore.data.v2._types._query_results import QueryResults
-from ni.datastore.data.v2._types._read_fields import (
+from ni.datastore.data._types._measurement import Measurement
+from ni.datastore.data._types._measurement_value import MeasurementReadValue, MeasurementValue
+from ni.datastore.data._types._query_results import QueryResults
+from ni.datastore.data._types._read_fields import (
     MeasurementField,
     MeasurementValueField,
     StepField,
     TestResultField,
 )
-from ni.datastore.data.v2._types._step import Step
-from ni.datastore.data.v2._types._test_result import TestResult
-from ni.datastore.data.v2._types._update import (
+from ni.datastore.data._types._step import Step
+from ni.datastore.data._types._test_result import TestResult
+from ni.datastore.data._types._update import (
     MeasurementUpdateBuilder,
     MeasurementUpdateFields,
     StepUpdateBuilder,
@@ -86,7 +86,7 @@ from ni.datastore.data.v2._types._update import (
     TestResultUpdateBuilder,
     TestResultUpdateFields,
 )
-from ni.datastore.data.v2._update_conversion import (
+from ni.datastore.data._update_conversion import (
     MEASUREMENT_UPDATE_FIELDS,
     populate_update,
     resource_update_fields,

@@ -1,4 +1,4 @@
-"""Typed create fields for the V2 Data Store Client."""
+"""Typed create fields for the Data Store Client."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ from uuid import UUID
 
 import hightime as ht
 
-from ni.datastore.data.v2._types._condition import Condition
-from ni.datastore.data.v2._types._error_information import ErrorInformation
-from ni.datastore.data.v2._types._measurement import Measurement
-from ni.datastore.data.v2._types._measurement_value import MeasurementValue
-from ni.datastore.data.v2._types._outcome import Outcome
-from ni.datastore.data.v2._types._status import Status
-from ni.datastore.data.v2._types._step import Step
+from ni.datastore.data._types._condition import Condition
+from ni.datastore.data._types._error_information import ErrorInformation
+from ni.datastore.data._types._measurement import Measurement
+from ni.datastore.data._types._measurement_value import MeasurementValue
+from ni.datastore.data._types._outcome import Outcome
+from ni.datastore.data._types._status import Status
+from ni.datastore.data._types._step import Step
 from ni.datastore.metadata import (
     HardwareItem,
     Operator,

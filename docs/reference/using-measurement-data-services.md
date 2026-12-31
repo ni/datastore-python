@@ -13,7 +13,7 @@ Replace the target with the service's gRPC address.
 ```python
 import grpc
 
-from ni.datastore.data.v2 import DataStoreClient, Outcome, Status, StepField, TestResult
+from ni.datastore.data import DataStoreClient, Outcome, Status, StepField, TestResult
 from ni.datastore.metadata import (
     HardwareItem,
     MetadataStoreClient,
@@ -94,7 +94,7 @@ Use `query_test_results`, `query_steps`, and `query_measurements` with OData
 filters to narrow results; use `get_step` with `StepField.CONDITIONS` to read
 conditions. The client exposes pagination tokens, but some service versions
 do not yet honor them. See the
-[data reference](ni-data-store-v2.md) for the current limitation and API details.
+[data reference](ni-data-store.md) for the current limitation and API details.
 
 For repeated measurements, use `batch_create_measurements` with `Measurement`
 objects. Group related measurements in steps, record relevant conditions and

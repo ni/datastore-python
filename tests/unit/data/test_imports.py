@@ -1,10 +1,10 @@
-"""Tests for importing the V2 data API."""
+"""Tests for importing the data API."""
 
 import subprocess
 import sys
 
 
-def test___v2_import___does_not_require_v1_data_client() -> None:
+def test___data_import___does_not_require_v1_data_client() -> None:
     script = """
 import importlib.abc
 import sys
@@ -16,7 +16,7 @@ class BlockV1Data(importlib.abc.MetaPathFinder):
         return None
 
 sys.meta_path.insert(0, BlockV1Data())
-from ni.datastore.data.v2 import DataStoreClient, TestResult
+from ni.datastore.data import DataStoreClient, TestResult
 from ni.datastore.metadata import Operator
 
 assert DataStoreClient

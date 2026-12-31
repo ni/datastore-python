@@ -1,4 +1,4 @@
-# NI Data Store V2 Python API
+# NI Data Store Python API
 
 The data client uses Python types (`TestResult`, `Step`, `Measurement`, `Condition`,
 `ErrorInformation`, `Outcome`, and `Status`) and constructs the gRPC request
@@ -8,7 +8,7 @@ messages internally.
 from datetime import timezone
 
 from hightime import datetime
-from ni.datastore.data.v2 import (
+from ni.datastore.data import (
     Condition,
     DataStoreClient,
     Measurement,
@@ -86,7 +86,7 @@ builds the mask for you. Pass a `Step`, or its ID, with keyword fields, an updat
 builder, or the whole object:
 
 ```python
-from ni.datastore.data.v2 import Outcome, StepUpdateBuilder
+from ni.datastore.data import Outcome, StepUpdateBuilder
 
 # Keyword fields: only these fields change. None clears a field.
 data_store_client.update_step(step, notes="Verified", outcome=Outcome.PASSED)
@@ -153,9 +153,11 @@ The client wraps every method of the V2 low-level client:
 
 ## Migrating from 2.x
 
-The V1 data API was removed. Use `ni.datastore.data.v2` and update calls as follows:
+The V1 data API was removed. `ni.datastore.data` now contains the V2 data client,
+which 3.0.0 pre-releases published as `ni.datastore.data.v2`. Import from
+`ni.datastore.data` and update calls as follows:
 
-| 2.x | V2 |
+| 2.x | 3.x |
 | --- | --- |
 | `publish_condition` | `add_condition` |
 | `publish_measurement_batch` | `batch_create_measurements` |
@@ -173,7 +175,7 @@ batch creation accepts a sequence of measurement objects.
 - Use `batch_create_measurements` with `Measurement` objects; each item can target a
   different step, and the whole batch is atomic.
 - The `TestResult`, `Step`, `Measurement`, `Condition`, and `ErrorInformation`
-  types in `ni.datastore.data.v2` are Python objects rather than protobuf messages.
+  types in `ni.datastore.data` are Python objects rather than protobuf messages.
 - V2 create and update methods accept `hightime.datetime` timestamps and
   `hightime.timedelta` durations, converted with the NI precision converters.
   Timestamps must be timezone-aware and are converted to UTC before

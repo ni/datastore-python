@@ -1,4 +1,4 @@
-"""Tests for the V2 data store Python types."""
+"""Tests for the data store Python types."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from ni.protobuf.types.precision_timestamp_conversion import hightime_datetime_t
 from nitypes.scalar import Scalar
 from nitypes.vector import Vector
 
-from ni.datastore.data.v2 import (
+from ni.datastore.data import (
     Condition,
     ConditionCreateFields,
     ErrorInformation,
@@ -38,7 +38,7 @@ from ni.datastore.data.v2 import (
     TestResultField,
     TestResultUpdateFields,
 )
-from ni.datastore.data.v2._update_conversion import (
+from ni.datastore.data._update_conversion import (
     STEP_UPDATE_FIELDS,
     TEST_RESULT_UPDATE_FIELDS,
 )
@@ -552,7 +552,7 @@ def test___models___expose_every_protobuf_field(proto_type: Any, model_type: Any
 def test___client___wraps_every_low_level_method() -> None:
     from ni.measurements.data.v2.client import DataStoreClient as LowLevelClient
 
-    from ni.datastore.data.v2 import DataStoreClient
+    from ni.datastore.data import DataStoreClient
 
     low_level_methods = {
         name

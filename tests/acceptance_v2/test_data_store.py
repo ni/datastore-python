@@ -4,7 +4,7 @@ import pytest
 from nitypes.scalar import Scalar
 from utilities import DataStoreContext
 
-from ni.datastore.data.v2 import (
+from ni.datastore.data import (
     Condition,
     DataStoreClient,
     MeasurementField,

@@ -1,4 +1,4 @@
-"""Tests for the V2 data store client."""
+"""Tests for the data store client."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from nitypes.vector import Vector
 from nitypes.waveform import AnalogWaveform, Timing
 from pytest_mock import MockerFixture
 
-from ni.datastore.data.v2 import (
+from ni.datastore.data import (
     Condition,
     DataStoreClient,
     ErrorInformation,
@@ -59,7 +59,7 @@ def service_client(mocker: MockerFixture) -> Any:
         data_store_service_pb2.RemoveTestResultMetadataResponse()
     )
     mocker.patch(
-        "ni.datastore.data.v2._data_store_client.DataStoreServiceClient",
+        "ni.datastore.data._data_store_client.DataStoreServiceClient",
         return_value=service_client,
     )
     return service_client
@@ -1792,7 +1792,7 @@ def test___id_list___single_uuid___raises_type_error_before_rpc(
 
 def test___init___forwards_connection_options(mocker: MockerFixture) -> None:
     service_client_class = mocker.patch(
-        "ni.datastore.data.v2._data_store_client.DataStoreServiceClient"
+        "ni.datastore.data._data_store_client.DataStoreServiceClient"
     )
     discovery_client, grpc_channel, grpc_channel_pool = Mock(), Mock(), Mock()
 

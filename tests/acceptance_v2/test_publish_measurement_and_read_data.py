@@ -15,7 +15,7 @@ from nitypes.waveform import (
 from nitypes.xy_data import XYData
 from utilities import DataStoreContext
 
-from ni.datastore.data.v2 import DataStoreClient, JsonValue, MeasurementValue
+from ni.datastore.data import DataStoreClient, JsonValue, MeasurementValue
 from tests.acceptance_v2._utils import append_hashed_time, create_test_result_and_step
 
 

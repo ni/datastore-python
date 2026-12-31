@@ -1,4 +1,4 @@
-"""Measurement value types for the V2 Data Store Client."""
+"""Measurement value types for the Data Store Client."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from nitypes.vector import Vector
 from nitypes.waveform import AnalogWaveform, ComplexWaveform, DigitalWaveform, Spectrum
 from nitypes.xy_data import XYData
 
-from ni.datastore.data.v2._types._json_value import JsonValue
+from ni.datastore.data._types._json_value import JsonValue
 
 MeasurementReadValue: TypeAlias = Union[
     Scalar[Any],

@@ -9,7 +9,7 @@ import pytest
 from hightime import datetime
 from ni.protobuf.types.precision_timestamp_conversion import hightime_datetime_to_protobuf
 
-from ni.datastore.data.v2 import Measurement, Step, TestResult
+from ni.datastore.data import Measurement, Step, TestResult
 
 
 @pytest.mark.parametrize(

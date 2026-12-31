@@ -54,8 +54,8 @@ from nitypes.vector import Vector
 from nitypes.waveform import AnalogWaveform, ComplexWaveform, DigitalWaveform, Spectrum
 from nitypes.xy_data import XYData
 
-from ni.datastore.data.v2._types._json_value import JsonValue, json_value_from_protobuf
-from ni.datastore.data.v2._types._measurement_value import MeasurementReadValue
+from ni.datastore.data._types._json_value import JsonValue, json_value_from_protobuf
+from ni.datastore.data._types._measurement_value import MeasurementReadValue
 
 
 def populate_measurement_value(measurement_value: MeasurementValueProto, value: object) -> None:

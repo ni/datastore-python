@@ -1,4 +1,4 @@
-"""Update builders and typed update fields for the V2 Data Store Client."""
+"""Update builders and typed update fields for the Data Store Client."""
 
 from __future__ import annotations
 
@@ -19,14 +19,14 @@ from ni.measurements.data.v2.data_store_service_pb2 import (
     UpdateTestResultRequest,
 )
 
-from ni.datastore.data.v2._grpc_conversion import id_string, string_list
-from ni.datastore.data.v2._types._error_information import ErrorInformation
-from ni.datastore.data.v2._types._measurement import Measurement
-from ni.datastore.data.v2._types._outcome import Outcome
-from ni.datastore.data.v2._types._status import Status
-from ni.datastore.data.v2._types._step import Step
-from ni.datastore.data.v2._types._test_result import TestResult
-from ni.datastore.data.v2._update_conversion import (
+from ni.datastore.data._grpc_conversion import id_string, string_list
+from ni.datastore.data._types._error_information import ErrorInformation
+from ni.datastore.data._types._measurement import Measurement
+from ni.datastore.data._types._outcome import Outcome
+from ni.datastore.data._types._status import Status
+from ni.datastore.data._types._step import Step
+from ni.datastore.data._types._test_result import TestResult
+from ni.datastore.data._update_conversion import (
     MEASUREMENT_UPDATE_FIELDS,
     populate_update,
     STEP_UPDATE_FIELDS,

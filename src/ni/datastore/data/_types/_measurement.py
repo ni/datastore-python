@@ -1,4 +1,4 @@
-"""Measurement data type for the V2 Data Store Client."""
+"""Measurement data type for the Data Store Client."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import hightime as ht
 from ni.measurements.data.v2.data_store_pb2 import Measurement as MeasurementProto
 from nitypes.scalar import Scalar
 
-from ni.datastore.data.v2._grpc_conversion import (
+from ni.datastore.data._grpc_conversion import (
     duration_from_protobuf,
     duration_to_protobuf,
     extension_from_protobuf,
@@ -22,10 +22,10 @@ from ni.datastore.data.v2._grpc_conversion import (
     timestamp_from_protobuf,
     timestamp_to_protobuf,
 )
-from ni.datastore.data.v2._types._condition import Condition
-from ni.datastore.data.v2._types._error_information import ErrorInformation
-from ni.datastore.data.v2._types._measurement_value import MeasurementValue
-from ni.datastore.data.v2._types._outcome import Outcome
+from ni.datastore.data._types._condition import Condition
+from ni.datastore.data._types._error_information import ErrorInformation
+from ni.datastore.data._types._measurement_value import MeasurementValue
+from ni.datastore.data._types._outcome import Outcome
 from ni.datastore.metadata import HardwareItem, SoftwareItem, TestAdapter
 
 

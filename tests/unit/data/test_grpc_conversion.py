@@ -12,8 +12,8 @@ from nitypes.waveform import AnalogWaveform, ComplexWaveform, DigitalWaveform, S
 from nitypes.xy_data import XYData
 from pytest_mock import MockerFixture
 
-from ni.datastore.data.v2 import DataStoreClient
-from ni.datastore.data.v2._grpc_conversion import (
+from ni.datastore.data import DataStoreClient
+from ni.datastore.data._grpc_conversion import (
     convert_measurement_value_from_protobuf,
     measurement_value_to_protobuf,
 )
@@ -101,7 +101,7 @@ def test___create_measurement_with_unsupported_dtype___raises_before_rpc(
 ) -> None:
     service_client = mocker.Mock()
     mocker.patch(
-        "ni.datastore.data.v2._data_store_client.DataStoreServiceClient",
+        "ni.datastore.data._data_store_client.DataStoreServiceClient",
         return_value=service_client,
     )
     value = AnalogWaveform.from_array_1d(np.array([1, 2], np.int32), dtype=np.int32)
