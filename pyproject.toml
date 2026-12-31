@@ -1,6 +1,6 @@
 [project]
 name = "ni.datastore"
-version = "3.0.0.dev5"
+version = "3.0.0"
 license = "MIT"
 description = "APIs for publishing and retrieving data from NI Measurement Data Services"
 authors = [{name = "NI", email = "opensource@ni.com"}]
@@ -40,10 +40,10 @@ requires-poetry = '>=2.1,<3.0'
 [tool.poetry.dependencies]
 python = "^3.11"
 protobuf = {version=">=4.21"}
-ni-measurements-metadata-v1-client = { version = ">=1.1.0.dev1", allow-prereleases = true }
-ni-measurements-data-v2-client = { version = ">=1.0.0.dev1", allow-prereleases = true }
-ni-measurements-data-v2-proto = { version = ">=1.0.0.dev2", allow-prereleases = true }
-ni-protobuf-types = { version = ">=1.4.0.dev1", allow-prereleases = true }
+ni-measurements-metadata-v1-client = { version = ">=1.1.0" }
+ni-measurements-data-v2-client = { version = ">=1.0.0" }
+ni-measurements-data-v2-proto = { version = ">=1.0.0" }
+ni-protobuf-types = { version = ">=1.4.0" }
 hightime = { version = ">=1.0.0" }
 
 [tool.poetry.group.dev.dependencies]
