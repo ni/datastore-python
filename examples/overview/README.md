@@ -3,7 +3,7 @@
 `overview` contains sample Python code for writing to and reading from
 the NI Measurement Data Store.
 
-Data is published with `ni.datastore.data.v2`, and metadata is created with
+Data is published with `ni.datastore.data`, and metadata is created with
 `ni.datastore.metadata`.
 
 ## Required Software

@@ -1,7 +1,7 @@
 # Example Notebooks
 
-These notebooks demonstrate the V2 Measurement Data Store Python API
-(`ni.datastore.data.v2`) and the metadata API (`ni.datastore.metadata`).
+These notebooks demonstrate the Measurement Data Store Python API
+(`ni.datastore.data`) and the metadata API (`ni.datastore.metadata`).
 They require Python 3.11.5 or greater and Measurement Data Services 2027 Q1
 or newer. The examples create data and metadata in the selected service; use a
 test service rather than a production data store.
